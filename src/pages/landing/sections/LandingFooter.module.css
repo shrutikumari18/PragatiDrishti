@@ -1,0 +1,173 @@
+.footer {
+    background: var(--footer-bg);
+}
+
+.top {
+    padding: 4rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+}
+
+/* Brand */
+.brand {
+    display: block;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 1.1rem;
+}
+
+.emblem {
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid rgba(79, 126, 248, 0.5);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #7fa3ff;
+    background: rgba(79, 126, 248, 0.1);
+    flex-shrink: 0;
+}
+
+.logoName {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.logoName em {
+    font-style: normal;
+    color: #7fa3ff;
+}
+
+.logoSub {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.brandDesc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.38);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+    max-width: 300px;
+}
+
+.badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.footBadge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Link columns */
+.linkCol {
+    display: block;
+}
+
+.colTitle {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+}
+
+.link {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: #7fa3ff;
+}
+
+/* Bottom bar */
+.bottom {
+    padding: 1.25rem 2rem;
+}
+
+.bottomInner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copy {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.bottomLinks {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.bottomLink {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.22);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.bottomLink:hover {
+    color: #7fa3ff;
+}
+
+@media (max-width: 1000px) {
+    .inner {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottomInner {
+        flex-direction: column;
+        text-align: center;
+    }
+}

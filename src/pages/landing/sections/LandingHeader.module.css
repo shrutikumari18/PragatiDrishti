@@ -1,0 +1,225 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    height: 80px;
+    background: var(--nav-bg);
+    border-bottom: 1px solid transparent;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header.scrolled {
+    height: 70px;
+    background: rgba(15, 32, 68, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom-color: var(--nav-border);
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.25);
+}
+
+.inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.emblem {
+    width: 46px;
+    height: 46px;
+    border: 2px solid rgba(79, 126, 248, 0.6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #7fa3ff;
+    background: rgba(79, 126, 248, 0.1);
+    transition: all 0.3s ease;
+}
+
+.logo:hover .emblem {
+    border-color: var(--accent-l);
+    background: rgba(79, 126, 248, 0.2);
+    transform: rotate(-5deg) scale(1.06);
+    box-shadow: 0 0 18px rgba(79, 126, 248, 0.3);
+}
+
+.name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+}
+
+.name em {
+    font-style: normal;
+    color: #7fa3ff;
+}
+
+.tagline {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Nav */
+.nav {
+    display: flex;
+    margin-left: 3rem;
+    flex: 1;
+}
+
+.link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    padding: 0 20px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: color 0.22s ease;
+    white-space: nowrap;
+}
+
+.link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-l));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link:hover {
+    color: #fff;
+}
+
+.link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Right */
+.right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.langBtn {
+    background: transparent;
+    border: 1.5px solid rgba(79, 126, 248, 0.35);
+    color: #7fa3ff;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--r-sm);
+    transition: all 0.22s;
+}
+
+.langBtn:hover {
+    background: rgba(79, 126, 248, 0.12);
+    border-color: rgba(79, 126, 248, 0.6);
+    transform: translateY(-1px);
+}
+
+.loginBtn {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 9px 22px;
+    border-radius: var(--r-sm);
+    transition: all 0.22s;
+}
+
+.loginBtn:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.signupBtn {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: var(--r-sm);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.signupBtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.signupBtn:hover {
+    background: var(--primary-2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79, 126, 248, 0.45);
+}
+
+.signupBtn:hover::before {
+    opacity: 1;
+    animation: shimmer 0.75s ease forwards;
+}
+
+.signupBtn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+    .nav {
+        display: none;
+    }
+
+    .loginBtn {
+        display: none;
+    }
+
+    .inner {
+        padding: 0 1.25rem;
+    }
+}

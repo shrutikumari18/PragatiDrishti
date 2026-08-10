@@ -1,0 +1,48 @@
+.bar {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+}
+
+.inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--light);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.logos {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 5px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    transition: all 0.2s;
+}
+
+.logo:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-pale);
+}

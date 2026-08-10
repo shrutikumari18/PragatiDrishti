@@ -1,0 +1,146 @@
+.section {
+    padding: 7rem 2rem;
+    background: linear-gradient(135deg, #0f2044 0%, #1a3a6b 50%, #1e4a8a 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bgGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(79, 126, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 126, 248, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 18s linear infinite;
+}
+
+.blob {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79, 126, 248, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite;
+}
+
+.inner {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(79, 126, 248, 0.15);
+    border: 1px solid rgba(79, 126, 248, 0.35);
+    color: #7fa3ff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.25rem;
+}
+
+.title em {
+    font-style: normal;
+    color: var(--gold-l);
+}
+
+.sub {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.demoNote {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.28);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+}
+
+.demoNote code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    color: #7fa3ff;
+}
+
+.statsRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 2.5rem;
+}
+
+.statItem {
+    text-align: center;
+}
+
+.statVal {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.statLbl {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.38);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+}
+
+.divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 640px) {
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .statsRow {
+        gap: 1.5rem;
+    }
+}

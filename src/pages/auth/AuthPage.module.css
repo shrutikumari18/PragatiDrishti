@@ -1,0 +1,666 @@
+/* ═══════════════════════════════════════════
+   AUTH PAGES — SHARED STYLES
+   PragatiDrishti · Light Blue Theme · 2026
+   Used by: LoginPage, SignupPage, ForgotPassword
+═══════════════════════════════════════════ */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: linear-gradient(155deg, #0f2044 0%, #1a3a6b 55%, #1e4a8a 100%);
+    overflow: hidden;
+}
+
+/* ── ANIMATED BACKGROUND ── */
+.bg {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 75% 15%, rgba(79, 126, 248, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 85%, rgba(232, 160, 32, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bgGrid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(79, 126, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 126, 248, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 18s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating orbs */
+.bg::before {
+    content: '';
+    position: fixed;
+    top: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79, 126, 248, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite;
+}
+
+.bg::after {
+    content: '';
+    position: fixed;
+    bottom: -60px;
+    left: -60px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(232, 160, 32, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 13s ease-in-out infinite reverse;
+}
+
+/* ── TOP BAR ── */
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem 2.5rem;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.logo:hover {
+    opacity: 0.85;
+}
+
+.emblem {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(79, 126, 248, 0.6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #7fa3ff;
+    background: rgba(79, 126, 248, 0.12);
+    transition: all 0.25s;
+}
+
+.logo:hover .emblem {
+    background: rgba(79, 126, 248, 0.22);
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.logoName {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.logoName em {
+    font-style: normal;
+    color: #7fa3ff;
+}
+
+.topBarRight {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.topLink {
+    color: #7fa3ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.topLink:hover {
+    color: #a8c4ff;
+}
+
+/* ── CARD WRAPPER ── */
+.cardWrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    z-index: 5;
+}
+
+/* ── MAIN CARD — Glassmorphism ── */
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 2.5rem 2.75rem;
+    position: relative;
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(79, 126, 248, 0.1) inset;
+    animation: scaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Inner glow on top */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    border-radius: 100px;
+}
+
+/* ── CARD HEADER ── */
+.cardHeader {
+    margin-bottom: 1.75rem;
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.4px;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+}
+
+.cardSub {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+}
+
+/* ── ROLE CARDS GRID ── */
+.roleGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.roleCard {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+}
+
+/* Left color bar */
+.roleCard::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--role-color);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+/* Shine sweep on hover */
+.roleCard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    bottom: 0;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    transition: left 0.5s ease;
+}
+
+.roleCard:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(5px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.roleCard:hover::before {
+    transform: scaleY(1);
+}
+
+.roleCard:hover::after {
+    left: 150%;
+}
+
+.roleIcon {
+    font-size: 1.75rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.25s;
+}
+
+.roleCard:hover .roleIcon {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.roleLabel {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.roleDesc {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.48);
+    flex: 1;
+    line-height: 1.4;
+}
+
+.roleArrow {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-left: auto;
+    transition: all 0.25s;
+    flex-shrink: 0;
+}
+
+.roleCard:hover .roleArrow {
+    color: rgba(255, 255, 255, 0.85);
+    transform: translateX(4px);
+}
+
+.demoNote {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+    line-height: 1.65;
+}
+
+.demoNote code {
+    background: rgba(79, 126, 248, 0.2);
+    color: #a8c4ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+}
+
+/* ── STEP 2 ── */
+.backBtn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+    font-family: var(--font-body);
+}
+
+.backBtn:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.errorBanner {
+    background: rgba(220, 38, 38, 0.18);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #fca5a5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 1.15rem;
+}
+
+/* ── FORM OVERRIDES (glass theme) ── */
+.card :global(.form-label) {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.card :global(.form-input) {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.22s;
+}
+
+.card :global(.form-input::placeholder) {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+.card :global(.form-input:focus) {
+    border-color: rgba(79, 126, 248, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(79, 126, 248, 0.2);
+}
+
+.card :global(.form-input.error) {
+    border-color: rgba(220, 38, 38, 0.6);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.card :global(.form-error) {
+    color: #fca5a5;
+    font-size: 0.73rem;
+}
+
+.pwLabelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.forgotLink {
+    font-size: 0.73rem;
+    color: #7fa3ff;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgotLink:hover {
+    color: #a8c4ff;
+}
+
+.pwWrap {
+    position: relative;
+}
+
+.pwWrap :global(.form-input) {
+    padding-right: 46px;
+}
+
+.eyeBtn {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+}
+
+.eyeBtn:hover {
+    opacity: 1;
+}
+
+/* ── SUBMIT BUTTON ── */
+.submitBtn {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0.35rem;
+    box-shadow: 0 4px 16px rgba(79, 126, 248, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.submitBtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: var(--primary-2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(79, 126, 248, 0.5);
+}
+
+.submitBtn:hover:not(:disabled)::before {
+    opacity: 1;
+    animation: shimmer 0.75s ease forwards;
+}
+
+.submitBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── SWITCH ROLE ── */
+.switchRole {
+    text-align: center;
+    margin-top: 1.15rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.switchBtn {
+    background: none;
+    border: none;
+    color: #7fa3ff;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+}
+
+.switchBtn:hover {
+    color: #a8c4ff;
+}
+
+/* ── BELOW CARD ── */
+.signupCta {
+    margin-top: 1.35rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.38);
+    text-align: center;
+}
+
+.signupLink {
+    color: #7fa3ff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.signupLink:hover {
+    color: #a8c4ff;
+}
+
+/* ── SIGNUP: Role picker buttons ── */
+.rolePickerRow {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.rolePickerBtn {
+    flex: 1;
+    min-width: 110px;
+    padding: 0.85rem 0.5rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.22s;
+}
+
+.rolePickerBtn:hover:not(.selected) {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.rolePickerBtn.selected {
+    border-color: var(--accent);
+    background: rgba(79, 126, 248, 0.18);
+    box-shadow: 0 0 0 3px rgba(79, 126, 248, 0.15);
+}
+
+.rolePickerIcon {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.rolePickerLabel {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    display: block;
+}
+
+.rolePickerBtn.selected .rolePickerLabel {
+    color: #a8c4ff;
+}
+
+/* ── FORGOT PASSWORD: Success box ── */
+.successBox {
+    background: rgba(22, 163, 74, 0.12);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+    border-radius: 14px;
+    padding: 1.75rem;
+    text-align: center;
+}
+
+.successIcon {
+    font-size: 2.25rem;
+    margin-bottom: 0.65rem;
+}
+
+.successTitle {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #6ee7a0;
+    margin-bottom: 0.45rem;
+}
+
+.successDesc {
+    font-size: 0.85rem;
+    color: rgba(110, 231, 160, 0.75);
+    line-height: 1.65;
+}
+
+.successDesc strong {
+    color: #6ee7a0;
+}
+
+/* ── SELECT OVERRIDE ── */
+.card :global(.form-select) {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 36px 12px 15px;
+}
+
+.card :global(.form-select:focus) {
+    border-color: rgba(79, 126, 248, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(79, 126, 248, 0.2);
+}
+
+.card :global(.form-select option) {
+    background: #1a3a6b;
+    color: #fff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 540px) {
+    .card {
+        padding: 2rem 1.5rem;
+        border-radius: 18px;
+    }
+
+    .cardTitle {
+        font-size: 1.55rem;
+    }
+
+    .topBar {
+        padding: 1rem 1.25rem;
+    }
+}

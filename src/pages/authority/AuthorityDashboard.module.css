@@ -1,0 +1,572 @@
+.page {
+    min-height: 100vh;
+    background: var(--off-white);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: #1a0a2e;
+    border-bottom: 2px solid var(--gold);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emblem {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--gold);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--gold);
+}
+
+.logoName {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+}
+
+.logoName em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+.logoSub {
+    font-size: 0.58rem;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.headerRight {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.livePill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    color: #4ade80;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+}
+
+.liveDot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: livePulse 2s infinite;
+}
+
+.userChip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    padding: 4px 12px 4px 6px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.userName {
+    font-weight: 500;
+}
+
+.logoutBtn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+.logoutBtn:hover {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.layout {
+    display: flex;
+    flex: 1;
+}
+
+.sidebar {
+    width: 210px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 1rem 0;
+    flex-shrink: 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.sbSection {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--light);
+    padding: 0.6rem 1.15rem 0.25rem;
+    margin-top: 0.4rem;
+}
+
+.sbItem {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 1.15rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.sbItem span {
+    font-size: 0.9rem;
+}
+
+.sbItem:hover {
+    background: var(--off-white);
+    color: var(--navy);
+}
+
+.sbItem.active {
+    background: var(--gold-pale);
+    color: var(--gold-dark);
+    border-left-color: var(--gold);
+    font-weight: 600;
+}
+
+.sbBadge {
+    margin-left: auto;
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 100px;
+}
+
+.content {
+    flex: 1;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.pageHd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pageTitle {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pageSub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.pageActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btnSm {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btnSm:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.btnGold {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 5px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btnGold:hover {
+    background: var(--gold-light);
+}
+
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+}
+
+.kpiCard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    transition: var(--transition);
+}
+
+.kpiCard:hover {
+    box-shadow: var(--shadow);
+}
+
+.kpiIco {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.kpiVal {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.kpiLbl {
+    font-size: 0.63rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--light);
+}
+
+.twoCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.15rem;
+    overflow: hidden;
+}
+
+.cardHd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.cardLink {
+    background: none;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--navy-4);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.cardLink:hover {
+    opacity: 0.7;
+}
+
+.cardBd {
+    padding: 0.75rem 1.15rem;
+}
+
+.alertCount {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--red);
+    background: var(--red-bg);
+    padding: 2px 8px;
+    border-radius: 100px;
+}
+
+.alertItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.alertItem:last-child {
+    border-bottom: none;
+}
+
+.alertIco {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.icor {
+    background: var(--red-bg);
+}
+
+.icoo {
+    background: var(--amber-bg);
+}
+
+.icog {
+    background: var(--green-bg);
+}
+
+.alertBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.alertTitle {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alertMeta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sev {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 100px;
+}
+
+.sevcritical {
+    background: var(--red-bg);
+    color: var(--red);
+}
+
+.sevhigh {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.sevresolved {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.alertTime {
+    font-size: 0.62rem;
+    color: var(--light);
+}
+
+.alertAction {
+    background: none;
+    border: 1px solid var(--border);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--navy-4);
+    padding: 3px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.alertAction:hover {
+    background: var(--blue-pale);
+}
+
+.userRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.userRow:last-child {
+    border-bottom: none;
+}
+
+.userAvatar {
+    font-size: 1.2rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--off-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+}
+
+.userInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.userName2 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.userMeta {
+    font-size: 0.65rem;
+    color: var(--muted);
+}
+
+.userRight {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.rolePill {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 100px;
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.healthGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.healthItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--off-white);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+}
+
+.healthDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.healthLabel {
+    font-size: 0.73rem;
+    color: var(--muted);
+    flex: 1;
+}
+
+.healthVal {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .kpiGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .twoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .healthGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,147 @@
+.section {
+    padding: 6rem 2rem;
+    background: var(--bg);
+}
+
+.inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.hd {
+    margin-bottom: 3.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.28s, transform 0.28s;
+}
+
+.card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.us {
+    border-color: var(--accent);
+    box-shadow: 0 4px 24px rgba(79, 126, 248, 0.15);
+}
+
+.us:hover {
+    box-shadow: 0 8px 32px rgba(79, 126, 248, 0.22);
+}
+
+.cardHd {
+    padding: 1rem 1.2rem;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.us .cardHd {
+    background: var(--primary);
+    border-bottom-color: rgba(79, 126, 248, 0.3);
+}
+
+.type {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 3px;
+}
+
+.us .type {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.us .name {
+    color: #7fa3ff;
+}
+
+.newBadge {
+    display: inline-block;
+    margin-top: 4px;
+    background: var(--gold);
+    color: var(--primary);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+}
+
+.cardBd {
+    padding: 1rem 1.2rem;
+    background: var(--white);
+}
+
+.us .cardBd {
+    background: var(--bg);
+}
+
+.point {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+}
+
+.check {
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.cross {
+    color: var(--red);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.pointText {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ctaText {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

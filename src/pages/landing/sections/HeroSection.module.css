@@ -1,0 +1,329 @@
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(155deg, #0f2044 0%, #1a3a6b 55%, #1e4a8a 100%);
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bgGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(79, 126, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 126, 248, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 16s linear infinite;
+}
+
+.blob1 {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(circle, rgba(79, 126, 248, 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 9s ease-in-out infinite;
+}
+
+.blob2 {
+    position: absolute;
+    bottom: -15%;
+    left: -5%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(232, 160, 32, 0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite reverse;
+}
+
+.inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 4.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* ── LEFT ── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(79, 126, 248, 0.15);
+    border: 1px solid rgba(79, 126, 248, 0.35);
+    color: #7fa3ff;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 6px 15px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.heading {
+    font-family: var(--font-display);
+    font-size: 3.8rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 1.35rem;
+}
+
+.heading em {
+    font-style: normal;
+    color: #7fa3ff;
+}
+
+.sub {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.05rem;
+    line-height: 1.82;
+    margin-bottom: 2.25rem;
+    font-weight: 300;
+    max-width: 500px;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 2rem;
+    margin-top: 2.5rem;
+}
+
+.statVal {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.statVal sup {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    color: #7fa3ff;
+    vertical-align: super;
+}
+
+.statLbl {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.38);
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+/* ── RIGHT ── */
+.right {
+    position: relative;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--r-xl);
+    padding: 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 1;
+    animation: borderGlow 4s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+
+    0%,
+    100% {
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    50% {
+        border-color: rgba(79, 126, 248, 0.4);
+    }
+}
+
+.cardHd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.miniGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 1.1rem;
+}
+
+.miniStat {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--r);
+    padding: 11px 13px;
+}
+
+.miniAlert .miniVal {
+    color: #f87171 !important;
+}
+
+.miniVal {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.miniLbl {
+    font-size: 0.63rem;
+    color: rgba(255, 255, 255, 0.38);
+    margin-top: 2px;
+}
+
+.bars {
+    margin-bottom: 1rem;
+}
+
+.barRow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 7px;
+}
+
+.barLbl {
+    font-size: 0.67rem;
+    color: rgba(255, 255, 255, 0.45);
+    min-width: 78px;
+}
+
+.barTrack {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s ease;
+}
+
+.barPct {
+    font-size: 0.63rem;
+    color: rgba(255, 255, 255, 0.4);
+    min-width: 26px;
+    text-align: right;
+}
+
+.alertStrip {
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: var(--r);
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alertDot {
+    width: 6px;
+    height: 6px;
+    background: #f87171;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: livePulse 1.5s infinite;
+}
+
+.alertText {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.alertText strong {
+    color: #fca5a5;
+}
+
+.ring {
+    position: absolute;
+    top: -50px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(79, 126, 248, 0.15);
+    animation: rotateSlow 25s linear infinite;
+    z-index: 0;
+}
+
+.ring::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(79, 126, 248, 0.08);
+}
+
+.ring2 {
+    position: absolute;
+    bottom: -40px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 160, 32, 0.15);
+    animation: rotateSlow 18s linear infinite reverse;
+    z-index: 0;
+}
+
+@media (max-width: 1000px) {
+    .inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .right {
+        display: none;
+    }
+
+    .heading {
+        font-size: 2.8rem;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon(2).svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="PragatiDrishti — India's first AI-powered public fund transparency platform. Track government spending, report issues, and hold authorities accountable." />
+  <meta name="theme-color" content="#0f2044" />
+  <title>PragatiDrishti — Public Fund Transparency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f8faff;
+      overflow-x: hidden
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f0f4ff
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #4f7ef8;
+      border-radius: 100px
+    }
+
+    @keyframes rotateSlow {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .preload {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      gap: 1.25rem;
+      transition: opacity 0.5s ease, visibility 0.5s ease
+    }
+
+    .preload.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none
+    }
+
+    .preload-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: #0f2044;
+      animation: fadeUp 0.6s ease both
+    }
+
+    .preload-logo em {
+      font-style: normal;
+      color: #4f7ef8
+    }
+
+    .preload-ring {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #e4eaf5;
+      border-top-color: #4f7ef8;
+      border-radius: 50%;
+      animation: rotateSlow 0.75s linear infinite
+    }
+
+    .preload-sub {
+      font-size: 0.75rem;
+      color: #8a9bb8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      animation: fadeUp 0.6s ease 0.2s both
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="preload" id="preload">
+    <div class="preload-logo">Pragati<em>Drishti</em></div>
+    <div class="preload-ring"></div>
+    <div class="preload-sub">Loading Platform...</div>
+  </div>
+
+  <div id="root"></div>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const p = document.getElementById('preload')
+        if (p) p.classList.add('hidden')
+      }, 700)
+    })
+  </script>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
